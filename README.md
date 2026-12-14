@@ -53,6 +53,10 @@ The two conditional edges are exactly the two decisions: `clear?` after
 thread, checkpointed with `SqliteSaver` in the CLI and `MemorySaver` in the web
 server. A paused thread can be resumed in a new process from the CLI.
 
+A visual map of the request flow, the ownership split and the data contract
+is in [docs/architecture.html](docs/architecture.html). The captioned demo
+walkthrough (2:38) is in [docs/demo.mp4](docs/demo.mp4).
+
 ## Human-in-the-loop
 
 The pause is the only blocking interaction:

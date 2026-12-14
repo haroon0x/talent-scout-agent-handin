@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talent Market Scout architecture</title>
+<meta name="description" content="Two diagrams of the Talent Market Scout: the request flow from chat to brief, and the ownership and provider map behind it.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --paper: #0b0d10;
+    --panel: #12151a;
+    --panel-2: #0f1216;
+    --panel-3: #171b21;
+    --ink: #e8eaed;
+    --muted: #aab2bd;
+    --faint: #7f8996;
+    --line: #232a33;
+    --line-strong: #343d49;
+    --accent: #8ab4ff;
+    --accent-wash: #162033;
+    --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --serif: "Iowan Old Style", Charter, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --mono: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+  }
+
+  html { background: var(--paper); }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--accent); color: var(--paper); }
+
+  a { color: var(--accent); }
+
+  .page {
+    max-width: 1088px;
+    margin: 0 auto;
+    padding: 64px 48px 72px;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .eyebrow .mark {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 9px;
+    background: var(--accent);
+    vertical-align: 1px;
+  }
+
+  header.masthead { padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+
+  h1 {
+    margin: 18px 0 0;
+    max-width: 860px;
+    font-family: var(--serif);
+    font-size: clamp(42px, 5.4vw, 58px);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .lede {
+    max-width: 680px;
+    margin-top: 20px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 44px;
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .fact { min-width: 128px; }
+  .fact + .fact { padding-left: 44px; border-left: 1px solid var(--line); }
+  .fact b {
+    display: block;
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .fact span {
+    display: block;
+    margin-top: 7px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .howto {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .howto-copy {
+    max-width: 760px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  section { margin-top: 72px; }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 0 32px;
+    align-items: start;
+  }
+
+  .section-head .eyebrow { grid-column: 1; grid-row: 1; padding-top: 9px; }
+
+  .section-head h2 {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 740px;
+    font-family: var(--serif);
+    font-size: clamp(27px, 3.2vw, 34px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .section-lede {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: 660px;
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .figure {
+    margin-top: 28px;
+    padding: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  .diagram-container { width: 100%; overflow-x: auto; }
+
+  figure svg {
+    display: block;
+    width: 100%;
+    min-width: 960px;
+    height: auto;
+  }
+
+  figcaption {
+    max-width: 800px;
+    margin-top: 18px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  figcaption strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    color: #d3dae3;
+    background: rgba(232, 234, 237, 0.06);
+    border: 1px solid rgba(232, 234, 237, 0.08);
+    border-radius: 3px;
+    padding: 1px 5px;
+  }
+
+  .contract {
+    margin-top: 28px;
+    padding: 4px 28px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  .contract-row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 28px;
+    padding: 22px 0;
+  }
+
+  .contract-row + .contract-row { border-top: 1px solid var(--line); }
+
+  .contract-row dt {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--faint);
+    padding-top: 4px;
+  }
+
+  .contract-row dd {
+    max-width: 680px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .contract-row dd b {
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .skin {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .skin p:not(.eyebrow) {
+    max-width: 760px;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+
+  .skin p strong { font-weight: 600; color: var(--ink); }
+
+  footer.colophon {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--faint);
+  }
+
+  @media (max-width: 860px) {
+    .page { padding: 40px 22px 56px; }
+    .howto, .section-head, .skin { grid-template-columns: 1fr; gap: 10px; }
+    .section-head .eyebrow, .section-head h2, .section-lede { grid-column: 1; grid-row: auto; }
+    .section-head .eyebrow { padding-top: 0; }
+    .section-head h2 { margin-top: 6px; }
+    .howto { gap: 10px; }
+    .contract { padding: 4px 18px; }
+    .contract-row { grid-template-columns: 1fr; gap: 6px; }
+    .facts { gap: 18px 28px; }
+    .fact + .fact { padding-left: 28px; }
+  }
+
+  @media print {
+    .diagram-container { overflow-x: visible; }
+    figure svg { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="masthead">
+    <p class="eyebrow"><span class="mark"></span>Architecture · Talent Market Scout</p>
+    <h1>How a chat request becomes a hiring brief.</h1>
+    <p class="lede">The build reads job postings and computes every number in Python. It pauses once, only when the request is ambiguous. These two diagrams show the path and who owns each step.</p>
+
+    <div class="facts" aria-label="Architecture at a glance">
+      <div class="fact"><b>9</b><span>graph nodes</span></div>
+      <div class="fact"><b>2</b><span>conditional edges</span></div>
+      <div class="fact"><b>1</b><span>human pause</span></div>
+      <div class="fact"><b>3</b><span>job APIs</span></div>
+    </div>
+  </header>
+
+  <div class="howto">
+    <p class="eyebrow">How to read this</p>
+    <p class="howto-copy">The first diagram follows one run. Read it left to right, then down at the right edge and back along the bottom. Solid arrows carry the run. The only branches are <code>clear?</code> after clarity and <code>enough?</code> after fetch. In the first diagram, the accent marks the human pause and the brief. The second diagram removes time and groups the same parts by owner. A tag in each box names the owner. The footer inside each interface names its checkpoint store.</p>
+  </div>
+
+  <section aria-labelledby="flow-heading">
+    <div class="section-head">
+      <p class="eyebrow">01 / request flow</p>
+      <h2 id="flow-heading">One thread, two decisions, one pause.</h2>
+      <p class="section-lede">A LangGraph thread runs the stages in order. It stops only when the model finds the request ambiguous. The same thread resumes with the answers.</p>
+    </div>
+
+    <figure class="figure">
+      <div class="diagram-container">
+        <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arch-flow-title arch-flow-desc" font-family="'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif">
+          <title id="arch-flow-title">Request flow: chat request to brief</title>
+          <desc id="arch-flow-desc">Flowchart of one Talent Market Scout run, from the chat request through clarity and an optional human pause, planning, fetch and broaden, Python analysis, research, and the brief as JSON and Markdown.</desc>
+          <defs>
+            <marker id="flow-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#aab2bd"/></marker>
+          </defs>
+
+          <rect width="100%" height="100%" fill="#0b0d10"/>
+
+          <!-- Arrows first, then labels, then nodes. -->
+          <line x1="200" y1="112" x2="280" y2="112" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+          <line x1="440" y1="112" x2="520" y2="112" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+          <line x1="680" y1="112" x2="760" y2="112" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+          <line x1="360" y1="152" x2="360" y2="224" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+          <path d="M 440,264 H 592 Q 600,264 600,256 V 152" fill="none" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+          <line x1="784" y1="152" x2="784" y2="224" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+          <line x1="848" y1="224" x2="848" y2="152" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+          <line x1="872" y1="152" x2="872" y2="376" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+          <line x1="720" y1="416" x2="600" y2="416" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+          <line x1="440" y1="416" x2="320" y2="416" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+
+          <!-- Edge labels -->
+          <rect x="456" y="92" width="48" height="12" rx="2" fill="#0b0d10"/>
+          <text x="480" y="101" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">CLEAR?</text>
+          <rect x="368" y="164" width="56" height="12" rx="2" fill="#0b0d10"/>
+          <text x="396" y="173" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">NOT CLEAR</text>
+          <rect x="470" y="244" width="56" height="12" rx="2" fill="#0b0d10"/>
+          <text x="498" y="253" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">ANSWERS</text>
+          <rect x="728" y="164" width="48" height="12" rx="2" fill="#0b0d10"/>
+          <text x="752" y="173" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">TOO FEW</text>
+          <rect x="792" y="164" width="48" height="12" rx="2" fill="#0b0d10"/>
+          <text x="816" y="173" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">RETRY ≤2</text>
+          <rect x="816" y="316" width="48" height="12" rx="2" fill="#0b0d10"/>
+          <text x="840" y="325" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">ENOUGH?</text>
+
+          <!-- Chat request: input -->
+          <rect x="40" y="72" width="160" height="80" rx="6" fill="#0b0d10"/>
+          <rect x="40" y="72" width="160" height="80" rx="6" fill="#171b21" stroke="rgba(232,234,237,0.42)" stroke-width="1"/>
+          <rect x="48" y="78" width="24" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="60" y="87" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">IN</text>
+          <text x="120" y="114" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">Chat request</text>
+          <text x="120" y="132" fill="#aab2bd" font-size="9" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle">role · place · details</text>
+
+          <!-- Clarity: model decides the first conditional edge -->
+          <rect x="280" y="72" width="160" height="80" rx="6" fill="#0b0d10"/>
+          <rect x="280" y="72" width="160" height="80" rx="6" fill="#12151a" stroke="rgba(232,234,237,0.42)" stroke-width="1"/>
+          <rect x="288" y="78" width="32" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="304" y="87" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">MODEL</text>
+          <text x="360" y="114" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">Clarity</text>
+          <text x="360" y="132" fill="#aab2bd" font-size="9" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle">clear? · ≤3 questions</text>
+
+          <!-- Plan: model -->
+          <rect x="520" y="72" width="160" height="80" rx="6" fill="#0b0d10"/>
+          <rect x="520" y="72" width="160" height="80" rx="6" fill="#12151a" stroke="rgba(232,234,237,0.42)" stroke-width="1"/>
+          <rect x="528" y="78" width="32" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="544" y="87" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">MODEL</text>
+          <text x="600" y="114" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">Plan</text>
+          <text x="600" y="132" fill="#aab2bd" font-size="9" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle">titles · dates · target</text>
+
+          <!-- Fetch: model plus tools -->
+          <rect x="760" y="72" width="160" height="80" rx="6" fill="#0b0d10"/>
+          <rect x="760" y="72" width="160" height="80" rx="6" fill="#12151a" stroke="rgba(232,234,237,0.42)" stroke-width="1"/>
+          <rect x="768" y="78" width="28" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="782" y="87" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">TOOL</text>
+          <text x="840" y="114" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">Fetch</text>
+          <text x="840" y="132" fill="#aab2bd" font-size="9" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle">search_jobs · web tools</text>
+
+          <!-- Human pause: focal -->
+          <rect x="280" y="224" width="160" height="80" rx="6" fill="#0b0d10"/>
+          <rect x="280" y="224" width="160" height="80" rx="6" fill="#162033" stroke="#8ab4ff" stroke-width="1.2"/>
+          <rect x="288" y="230" width="32" height="12" rx="2" fill="transparent" stroke="rgba(138,180,255,0.50)" stroke-width="0.8"/>
+          <text x="304" y="239" fill="#8ab4ff" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">HUMAN</text>
+          <text x="360" y="266" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">Human pause</text>
+          <text x="360" y="284" fill="#aab2bd" font-size="9" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle">interrupt() · answers</text>
+
+          <!-- Broaden: model retry -->
+          <rect x="760" y="224" width="96" height="80" rx="6" fill="#0b0d10"/>
+          <rect x="760" y="224" width="96" height="80" rx="6" fill="#12151a" stroke="rgba(232,234,237,0.42)" stroke-width="1"/>
+          <rect x="768" y="230" width="32" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="784" y="239" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">MODEL</text>
+          <text x="808" y="266" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">Broaden</text>
+          <text x="808" y="284" fill="#aab2bd" font-size="9" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle">wider · ≤2</text>
+
+          <!-- Analyze: Python owns the facts -->
+          <rect x="720" y="376" width="160" height="80" rx="6" fill="#0b0d10"/>
+          <rect x="720" y="376" width="160" height="80" rx="6" fill="#0f1216" stroke="rgba(232,234,237,0.42)" stroke-width="1"/>
+          <rect x="728" y="382" width="24" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="740" y="391" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PY</text>
+          <text x="800" y="418" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">Analyze</text>
+          <text x="800" y="436" fill="#aab2bd" font-size="9" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle">counts · salary · skills</text>
+
+          <!-- Research: model plus web tools -->
+          <rect x="440" y="376" width="160" height="80" rx="6" fill="#0b0d10"/>
+          <rect x="440" y="376" width="160" height="80" rx="6" fill="#12151a" stroke="rgba(232,234,237,0.42)" stroke-width="1"/>
+          <rect x="448" y="382" width="32" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="464" y="391" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">MODEL</text>
+          <text x="520" y="418" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">Research</text>
+          <text x="520" y="436" fill="#aab2bd" font-size="9" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle">3 pages · context only</text>
+
+          <!-- Brief: focal -->
+          <rect x="160" y="376" width="160" height="80" rx="6" fill="#0b0d10"/>
+          <rect x="160" y="376" width="160" height="80" rx="6" fill="#162033" stroke="#8ab4ff" stroke-width="1.2"/>
+          <rect x="168" y="382" width="24" height="12" rx="2" fill="transparent" stroke="rgba(138,180,255,0.50)" stroke-width="0.8"/>
+          <text x="180" y="391" fill="#8ab4ff" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">OUT</text>
+          <text x="240" y="418" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">Brief &amp; files</text>
+          <text x="240" y="436" fill="#aab2bd" font-size="9" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle">brief.json · brief.md</text>
+
+          <!-- Legend -->
+          <line x1="40" y1="536" x2="920" y2="536" stroke="rgba(232,234,237,0.10)" stroke-width="0.8"/>
+          <text x="40" y="552" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" letter-spacing="0.14em">LEGEND</text>
+
+          <rect x="112" y="544" width="14" height="10" rx="2" fill="#162033" stroke="#8ab4ff" stroke-width="1"/>
+          <text x="134" y="552" fill="#aab2bd" font-size="8.5">Focal step</text>
+
+          <rect x="262" y="544" width="14" height="10" rx="2" fill="#12151a" stroke="rgba(232,234,237,0.42)" stroke-width="1"/>
+          <text x="284" y="552" fill="#aab2bd" font-size="8.5">Model / Python step</text>
+
+          <rect x="430" y="542" width="28" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="444" y="551" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PY</text>
+          <text x="466" y="552" fill="#aab2bd" font-size="8.5">Type tag</text>
+
+          <line x1="590" y1="550" x2="618" y2="550" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+          <text x="626" y="552" fill="#aab2bd" font-size="8.5">Conditional edge</text>
+
+          <line x1="770" y1="550" x2="798" y2="550" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+          <text x="806" y="552" fill="#aab2bd" font-size="8.5">Flow</text>
+        </svg>
+      </div>
+      <figcaption><strong>Figure 1.</strong> A fetch with fewer than the default 30 relevant postings loops back through broaden, at most twice. <code>analyze</code> extracts skills per batch, then Python computes the fact sheet. <code>research</code> reads up to three pages for context. The model writes the brief. Python checks evidence bounds, salary figures and cited URLs, requests one rewrite, then falls back to a facts-only brief.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="map-heading">
+    <div class="section-head">
+      <p class="eyebrow">02 / ownership</p>
+      <h2 id="map-heading">One shared Runner, three owners, two provider stacks.</h2>
+      <p class="section-lede">Python fetches, computes and checks. The model judges, plans and writes. A person answers one pause. The two interfaces share one Runner, so progress events and resume behave the same.</p>
+    </div>
+
+    <figure class="figure">
+      <div class="diagram-container">
+        <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arch-map-title arch-map-desc" font-family="'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif">
+          <title id="arch-map-title">Ownership and provider map</title>
+          <desc id="arch-map-desc">Architecture map showing the CLI and web UI sharing one Runner, the human and model owners, and the Python-owned job, web and fact stacks, with the checkpoint store for each interface.</desc>
+          <defs>
+            <marker id="map-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#aab2bd"/></marker>
+          </defs>
+
+          <rect width="100%" height="100%" fill="#0b0d10"/>
+
+          <!-- Arrows first, then labels, then nodes. -->
+          <path d="M 180,168 V 188 Q 180,196 188,196 H 392 Q 400,196 400,204 V 232" fill="none" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#map-arrow)"/>
+          <path d="M 780,168 V 188 Q 780,196 772,196 H 568 Q 560,196 560,204 V 232" fill="none" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#map-arrow)"/>
+          <line x1="360" y1="256" x2="280" y2="256" stroke="#aab2bd" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#map-arrow)"/>
+          <line x1="280" y1="280" x2="360" y2="280" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#map-arrow)"/>
+          <line x1="600" y1="280" x2="680" y2="280" stroke="#aab2bd" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#map-arrow)"/>
+          <line x1="480" y1="328" x2="480" y2="384" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#map-arrow)"/>
+          <path d="M 400,328 V 352 Q 400,360 392,360 H 208 Q 200,360 200,368 V 384" fill="none" stroke="#aab2bd" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#map-arrow)"/>
+          <path d="M 560,328 V 352 Q 560,360 568,360 H 752 Q 760,360 760,368 V 384" fill="none" stroke="#aab2bd" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#map-arrow)"/>
+
+          <!-- Edge labels -->
+          <rect x="250" y="176" width="80" height="12" rx="2" fill="#0b0d10"/>
+          <text x="290" y="185" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">START · RESUME</text>
+          <rect x="630" y="176" width="80" height="12" rx="2" fill="#0b0d10"/>
+          <text x="670" y="185" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">START · RESUME</text>
+          <rect x="292" y="236" width="60" height="12" rx="2" fill="#0b0d10"/>
+          <text x="322" y="245" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">QUESTIONS</text>
+          <rect x="296" y="288" width="56" height="12" rx="2" fill="#0b0d10"/>
+          <text x="324" y="297" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">ANSWERS</text>
+          <rect x="608" y="260" width="68" height="12" rx="2" fill="#0b0d10"/>
+          <text x="642" y="269" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">MODEL CALLS</text>
+          <rect x="488" y="348" width="52" height="12" rx="2" fill="#0b0d10"/>
+          <text x="514" y="357" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">COMPUTES</text>
+          <rect x="248" y="340" width="72" height="12" rx="2" fill="#0b0d10"/>
+          <text x="284" y="349" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">SEARCH_JOBS</text>
+          <rect x="636" y="340" width="60" height="12" rx="2" fill="#0b0d10"/>
+          <text x="666" y="349" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">WEB TOOLS</text>
+
+          <!-- CLI: Python surface, SQLite checkpoint -->
+          <rect x="80" y="72" width="200" height="96" rx="6" fill="#0b0d10"/>
+          <rect x="80" y="72" width="200" height="96" rx="6" fill="#12151a"/>
+          <path d="M 80,144 H 280 V 162 Q 280,168 274,168 H 86 Q 80,168 80,162 Z" fill="rgba(232,234,237,0.05)"/>
+          <line x1="80" y1="144" x2="280" y2="144" stroke="rgba(232,234,237,0.10)" stroke-width="0.8"/>
+          <rect x="80" y="72" width="200" height="96" rx="6" fill="none" stroke="rgba(232,234,237,0.42)" stroke-width="1"/>
+          <rect x="88" y="78" width="24" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="100" y="87" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PY</text>
+          <text x="180" y="110" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">CLI</text>
+          <text x="180" y="126" fill="#aab2bd" font-size="9" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle">run · resume · show</text>
+          <text x="90" y="159" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" letter-spacing="0.12em">CHECKPOINT</text>
+          <text x="270" y="159" fill="#d3dae3" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="end">SqliteSaver</text>
+
+          <!-- Web UI: Python surface, memory checkpoint -->
+          <rect x="680" y="72" width="200" height="96" rx="6" fill="#0b0d10"/>
+          <rect x="680" y="72" width="200" height="96" rx="6" fill="#12151a"/>
+          <path d="M 680,144 H 880 V 162 Q 880,168 874,168 H 686 Q 680,168 680,162 Z" fill="rgba(232,234,237,0.05)"/>
+          <line x1="680" y1="144" x2="880" y2="144" stroke="rgba(232,234,237,0.10)" stroke-width="0.8"/>
+          <rect x="680" y="72" width="200" height="96" rx="6" fill="none" stroke="rgba(232,234,237,0.42)" stroke-width="1"/>
+          <rect x="688" y="78" width="24" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="700" y="87" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PY</text>
+          <text x="780" y="110" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">Web UI</text>
+          <text x="780" y="126" fill="#aab2bd" font-size="9" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle">React chat · FastAPI · polls</text>
+          <text x="690" y="159" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" letter-spacing="0.12em">CHECKPOINT</text>
+          <text x="870" y="159" fill="#d3dae3" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="end">MemorySaver</text>
+
+          <!-- Human: input -->
+          <rect x="80" y="240" width="200" height="72" rx="6" fill="#0b0d10"/>
+          <rect x="80" y="240" width="200" height="72" rx="6" fill="#171b21" stroke="rgba(232,234,237,0.42)" stroke-width="1"/>
+          <rect x="88" y="246" width="32" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="104" y="255" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">HUMAN</text>
+          <text x="180" y="278" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">Human</text>
+          <text x="180" y="294" fill="#aab2bd" font-size="9" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle">answers the pause</text>
+
+          <!-- Runner: focal -->
+          <rect x="360" y="232" width="240" height="96" rx="6" fill="#0b0d10"/>
+          <rect x="360" y="232" width="240" height="96" rx="6" fill="#162033" stroke="#8ab4ff" stroke-width="1.2"/>
+          <rect x="368" y="238" width="24" height="12" rx="2" fill="transparent" stroke="rgba(138,180,255,0.50)" stroke-width="0.8"/>
+          <text x="380" y="247" fill="#8ab4ff" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PY</text>
+          <text x="480" y="274" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">Runner</text>
+          <text x="480" y="292" fill="#aab2bd" font-size="9" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle">start · stream · resume</text>
+
+          <!-- Model: external -->
+          <rect x="680" y="240" width="200" height="72" rx="6" fill="#0b0d10"/>
+          <rect x="680" y="240" width="200" height="72" rx="6" fill="#12151a" stroke="rgba(232,234,237,0.42)" stroke-width="1"/>
+          <rect x="688" y="246" width="32" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="704" y="255" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">MODEL</text>
+          <text x="780" y="278" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">Model</text>
+          <text x="780" y="294" fill="#aab2bd" font-size="9" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle">clarity · plan · skills · brief</text>
+
+          <!-- Job sources stack -->
+          <rect x="80" y="384" width="240" height="104" rx="6" fill="#0b0d10"/>
+          <rect x="80" y="384" width="240" height="104" rx="6" fill="#12151a" stroke="rgba(232,234,237,0.42)" stroke-width="1"/>
+          <rect x="88" y="390" width="24" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="100" y="399" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PY</text>
+          <text x="200" y="420" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">Job sources</text>
+          <line x1="92" y1="430" x2="308" y2="430" stroke="rgba(232,234,237,0.10)" stroke-width="0.8"/>
+          <text x="92" y="446" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" letter-spacing="0.04em">ADZUNA · CITY AND ON-SITE</text>
+          <text x="92" y="462" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" letter-spacing="0.04em">HIMALAYAS · REMOTE ONLY</text>
+          <text x="92" y="478" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" letter-spacing="0.04em">JOBICY · REMOTE ONLY</text>
+
+          <!-- Python facts stack -->
+          <rect x="360" y="384" width="240" height="104" rx="6" fill="#0b0d10"/>
+          <rect x="360" y="384" width="240" height="104" rx="6" fill="#0f1216" stroke="rgba(232,234,237,0.42)" stroke-width="1"/>
+          <rect x="368" y="390" width="24" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="380" y="399" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PY</text>
+          <text x="480" y="420" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">Python facts</text>
+          <line x1="372" y1="430" x2="588" y2="430" stroke="rgba(232,234,237,0.10)" stroke-width="0.8"/>
+          <text x="372" y="446" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" letter-spacing="0.04em">COUNTS · RECENCY · EMPLOYERS</text>
+          <text x="372" y="462" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" letter-spacing="0.04em">SALARY · MEDIAN · P25 / P75</text>
+          <text x="372" y="478" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" letter-spacing="0.04em">SKILLS · SHARE OF POSTINGS</text>
+
+          <!-- Web stack -->
+          <rect x="640" y="384" width="240" height="104" rx="6" fill="#0b0d10"/>
+          <rect x="640" y="384" width="240" height="104" rx="6" fill="#12151a" stroke="rgba(232,234,237,0.42)" stroke-width="1"/>
+          <rect x="648" y="390" width="24" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="660" y="399" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PY</text>
+          <text x="760" y="420" fill="#e8eaed" font-size="12" font-weight="600" text-anchor="middle">Web stack</text>
+          <line x1="652" y1="430" x2="868" y2="430" stroke="rgba(232,234,237,0.10)" stroke-width="0.8"/>
+          <text x="652" y="446" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" letter-spacing="0.04em">SEARCH · TINYFISH · EXA · PARALLEL</text>
+          <text x="652" y="462" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" letter-spacing="0.04em">READ · JINA · TINYFISH · EXA</text>
+          <text x="652" y="478" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" letter-spacing="0.04em">AUTO · FIRST CONFIGURED KEY</text>
+
+          <!-- Legend -->
+          <line x1="40" y1="536" x2="920" y2="536" stroke="rgba(232,234,237,0.10)" stroke-width="0.8"/>
+          <text x="40" y="552" fill="#aab2bd" font-size="8" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" letter-spacing="0.14em">LEGEND</text>
+
+          <rect x="110" y="544" width="14" height="10" rx="2" fill="#162033" stroke="#8ab4ff" stroke-width="1"/>
+          <text x="132" y="552" fill="#aab2bd" font-size="8.5">Runner</text>
+
+          <line x1="220" y1="549" x2="248" y2="549" stroke="#aab2bd" stroke-width="1.2" marker-end="url(#map-arrow)"/>
+          <text x="256" y="552" fill="#aab2bd" font-size="8.5">in-process</text>
+
+          <line x1="335" y1="549" x2="363" y2="549" stroke="#aab2bd" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#map-arrow)"/>
+          <text x="371" y="552" fill="#aab2bd" font-size="8.5">external / paused</text>
+
+          <rect x="480" y="542" width="24" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="492" y="551" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PY</text>
+          <text x="516" y="552" fill="#aab2bd" font-size="8.5">Python</text>
+
+          <rect x="575" y="542" width="38" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="594" y="551" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">MODEL</text>
+          <text x="621" y="552" fill="#aab2bd" font-size="8.5">model</text>
+
+          <rect x="675" y="542" width="38" height="12" rx="2" fill="transparent" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <text x="694" y="551" fill="#aab2bd" font-size="7" font-family="'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">HUMAN</text>
+          <text x="721" y="552" fill="#aab2bd" font-size="8.5">human</text>
+
+          <path d="M 775,546 H 805 V 554 Q 805,558 801,558 H 779 Q 775,558 775,554 Z" fill="rgba(232,234,237,0.05)" stroke="rgba(232,234,237,0.28)" stroke-width="0.8"/>
+          <line x1="775" y1="546" x2="805" y2="546" stroke="rgba(232,234,237,0.10)" stroke-width="0.8"/>
+          <text x="813" y="552" fill="#aab2bd" font-size="8.5">checkpoint</text>
+        </svg>
+      </div>
+      <figcaption><strong>Figure 2.</strong> Both surfaces share one Runner, so start, progress events and resume behave the same. The CLI passes a <code>SqliteSaver</code>, so a paused run resumes in a later process. The server keeps the default <code>MemorySaver</code>, so its runs live as long as the server process. The job clients, the web clients and the fact sheet are Python. The model judges, plans, extracts skills, chooses tools and writes. Python computes every number.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="contract-heading">
+    <div class="section-head">
+      <p class="eyebrow">03 / data contract</p>
+      <h2 id="contract-heading">The brief is tied to the postings.</h2>
+      <p class="section-lede">Every number in the final brief has to survive these rules.</p>
+    </div>
+
+    <dl class="contract">
+      <div class="contract-row">
+        <dt>Postings</dt>
+        <dd><b>A statistic comes from a posting.</b>Every count, salary quartile, employer tally and skill share is computed from the postings Python kept. No statistic comes from the model.</dd>
+      </div>
+      <div class="contract-row">
+        <dt>Research</dt>
+        <dd><b>Research is context only.</b>A research page can appear in <code>market_context</code> with its URL. It never enters a count, a salary figure or a skill share.</dd>
+      </div>
+      <div class="contract-row">
+        <dt>Web postings</dt>
+        <dd><b>A web posting counts after extraction.</b>A search hit is a lead. It becomes a posting only when <code>read_page</code> returns text and the extraction call keeps it with a matching source URL. Search snippets never count.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <div class="skin">
+    <p class="eyebrow">Skin</p>
+    <p><strong>The palette is custom for this app.</strong> The Diagram Design skill's default style guide was replaced with the app's dark tokens: paper <code>#0b0d10</code>, panel <code>#12151a</code>, ink <code>#e8eaed</code>, muted <code>#aab2bd</code>, and one accent, <code>#8ab4ff</code>. The page uses system fonts, inline SVG and embedded CSS, so it renders without a network.</p>
+  </div>
+
+  <footer class="colophon">
+    Built from <code>graph.py</code>, <code>runner.py</code>, <code>web.py</code>, <code>sources.py</code>, <code>server.py</code>, <code>cli.py</code> and <code>frontend/src/App.tsx</code>. Wording follows <code>README.md</code>. Diagrams use the Diagram Design skill's flowchart and architecture patterns.
+  </footer>
+
+</main>
+</body>
+</html>
