@@ -1,0 +1,396 @@
+{
+  "thread_id": "ambiguous-software-engineer-us",
+  "status": "completed",
+  "role": "Software Engineer",
+  "location": "United States",
+  "details": "",
+  "min_postings": 30,
+  "tool_call_cap": 8,
+  "questions": [],
+  "questions_asked": [
+    "Which software engineering discipline are you hiring for (e.g., frontend, backend, full-stack, mobile)?",
+    "Which city or state in the United States should we search, or is nationwide/remote US acceptable?"
+  ],
+  "answers": {
+    "Which software engineering discipline are you hiring for (e.g., frontend, backend, full-stack, mobile)?": "Backend",
+    "Which city or state in the United States should we search, or is nationwide/remote US acceptable?": "Nationwide, remote is fine"
+  },
+  "events": [
+    {
+      "seq": 1,
+      "node": "clarify",
+      "label": "Clarifying answers recorded",
+      "kind": "node",
+      "detail": {
+        "answered": 2
+      }
+    },
+    {
+      "seq": 2,
+      "node": "plan",
+      "label": "Search plan ready",
+      "kind": "node",
+      "detail": {
+        "titles": [
+          "Backend Software Engineer",
+          "Software Engineer",
+          "Backend Engineer"
+        ],
+        "location": "United States (Nationwide, remote)",
+        "date_range_days": 30
+      }
+    },
+    {
+      "seq": 3,
+      "node": "fetch",
+      "label": "Gathered 47 postings",
+      "kind": "node",
+      "detail": {
+        "postings": 47,
+        "sources": [
+          {
+            "source": "himalayas",
+            "kept": 1
+          },
+          {
+            "source": "jobicy",
+            "kept": 31
+          },
+          {
+            "source": "adzuna",
+            "kept": 0
+          },
+          {
+            "source": "himalayas",
+            "kept": 2
+          },
+          {
+            "source": "jobicy",
+            "kept": 13
+          },
+          {
+            "source": "adzuna",
+            "kept": 0
+          },
+          {
+            "source": "himalayas",
+            "kept": 2
+          },
+          {
+            "source": "jobicy",
+            "kept": 28
+          },
+          {
+            "source": "adzuna",
+            "kept": 0
+          }
+        ]
+      }
+    },
+    {
+      "seq": 4,
+      "node": "analyze",
+      "label": "Analysed 47 relevant postings",
+      "kind": "node",
+      "detail": {
+        "relevant_postings": 47,
+        "distinct_employers": 34,
+        "median": 203500.0,
+        "currency": "USD",
+        "skill_batches": 2
+      }
+    },
+    {
+      "seq": 5,
+      "node": "research",
+      "label": "Read 0 external sources",
+      "kind": "node",
+      "detail": {
+        "pages": 0
+      }
+    },
+    {
+      "seq": 6,
+      "node": "brief",
+      "label": "Brief written",
+      "kind": "node",
+      "detail": {
+        "outlook": "Competitive",
+        "insights": 5
+      }
+    },
+    {
+      "seq": 7,
+      "node": "done",
+      "label": "Brief ready",
+      "kind": "done",
+      "detail": {}
+    }
+  ],
+  "postings_found": 47,
+  "retry_count": 0,
+  "analysis": {
+    "market_currency": "USD",
+    "relevant_postings": 47,
+    "distinct_employers": 34,
+    "top_employers": [
+      {
+        "employer": "Canonical",
+        "count": 7
+      },
+      {
+        "employer": "Temporal Technologies",
+        "count": 3
+      },
+      {
+        "employer": "Customer.io",
+        "count": 2
+      },
+      {
+        "employer": "Supabase",
+        "count": 2
+      },
+      {
+        "employer": "ClickUp",
+        "count": 2
+      }
+    ],
+    "dated_postings": 47,
+    "recent_30d": 47,
+    "salary": {
+      "currency": "USD",
+      "period": "year",
+      "median": 203500.0,
+      "p25": 160250.0,
+      "p75": 236000.0,
+      "disclosed": 31,
+      "share": 0.66,
+      "missing": 16,
+      "excluded_currency": 0,
+      "assumed_year_period": 0
+    },
+    "skills": [
+      {
+        "skill": "React",
+        "count": 6
+      },
+      {
+        "skill": "AWS",
+        "count": 6
+      },
+      {
+        "skill": "Python",
+        "count": 6
+      },
+      {
+        "skill": "TypeScript",
+        "count": 5
+      },
+      {
+        "skill": "Go",
+        "count": 4
+      },
+      {
+        "skill": "Ubuntu",
+        "count": 4
+      },
+      {
+        "skill": "AI",
+        "count": 3
+      },
+      {
+        "skill": "Kotlin",
+        "count": 3
+      },
+      {
+        "skill": "Terraform",
+        "count": 2
+      },
+      {
+        "skill": "DNS",
+        "count": 2
+      },
+      {
+        "skill": "observability",
+        "count": 2
+      },
+      {
+        "skill": "orchestration software",
+        "count": 2
+      },
+      {
+        "skill": "evaluation frameworks",
+        "count": 2
+      },
+      {
+        "skill": "LangGraph",
+        "count": 2
+      },
+      {
+        "skill": "AI agents",
+        "count": 2
+      },
+      {
+        "skill": "large language models (LLMs)",
+        "count": 2
+      },
+      {
+        "skill": "multi-agent coordination",
+        "count": 2
+      },
+      {
+        "skill": "Cloud Security",
+        "count": 2
+      },
+      {
+        "skill": "PostgreSQL",
+        "count": 2
+      },
+      {
+        "skill": "backend systems",
+        "count": 2
+      }
+    ],
+    "skill_batches": 2
+  },
+  "search_plan": {
+    "titles": [
+      "Backend Software Engineer",
+      "Software Engineer",
+      "Backend Engineer"
+    ],
+    "location": "United States (Nationwide, remote)",
+    "date_range_days": 30,
+    "target_count": 30,
+    "broaden_level": 0
+  },
+  "source_reports": [
+    {
+      "source": "himalayas",
+      "fetched": 20,
+      "kept": 1,
+      "error": null
+    },
+    {
+      "source": "jobicy",
+      "fetched": 40,
+      "kept": 31,
+      "error": null
+    },
+    {
+      "source": "adzuna",
+      "fetched": 0,
+      "kept": 0,
+      "error": "no ADZUNA_APP_ID / ADZUNA_API_KEY configured"
+    },
+    {
+      "source": "himalayas",
+      "fetched": 20,
+      "kept": 2,
+      "error": null
+    },
+    {
+      "source": "jobicy",
+      "fetched": 40,
+      "kept": 13,
+      "error": null
+    },
+    {
+      "source": "adzuna",
+      "fetched": 0,
+      "kept": 0,
+      "error": "no ADZUNA_APP_ID / ADZUNA_API_KEY configured"
+    },
+    {
+      "source": "himalayas",
+      "fetched": 20,
+      "kept": 2,
+      "error": null
+    },
+    {
+      "source": "jobicy",
+      "fetched": 40,
+      "kept": 28,
+      "error": null
+    },
+    {
+      "source": "adzuna",
+      "fetched": 0,
+      "kept": 0,
+      "error": "no ADZUNA_APP_ID / ADZUNA_API_KEY configured"
+    }
+  ],
+  "research_sources": [],
+  "assumptions": [
+    "Web research skipped: no search provider key is configured."
+  ],
+  "tool_errors": [
+    "adzuna: no ADZUNA_APP_ID / ADZUNA_API_KEY configured"
+  ],
+  "brief": {
+    "summary": "Backend Software Engineer roles searched nationwide in the United States with remote acceptable produced 47 relevant postings from 34 distinct employers. Salary was disclosed in 31 postings, while 16 postings had missing salary data, so the salary picture is usable but not complete.",
+    "insights": [
+      {
+        "text": "Demand is broad rather than concentrated in a small set of employers, with 47 relevant postings across 34 distinct employers and all 47 dated postings counted as recent.",
+        "confidence": "High",
+        "evidence_count": 47
+      },
+      {
+        "text": "Canonical is the most frequent employer with 7 postings, followed by Temporal Technologies with 3 postings; Customer.io, Supabase, and ClickUp are listed with 2 postings each.",
+        "confidence": "Medium",
+        "evidence_count": 7
+      },
+      {
+        "text": "Salary information is available for 31 postings at USD 160,250–236,000 per year (median 203,500; 31 postings), but 16 postings are missing salary data, so this band should be shared with that caveat.",
+        "confidence": "Medium",
+        "evidence_count": 31
+      },
+      {
+        "text": "No single skill dominates: React, AWS, and Python each appear in 6 postings, TypeScript appears in 5 postings, and Go and Ubuntu appear in 4 postings each across the 47-posting sample.",
+        "confidence": "Medium",
+        "evidence_count": 6
+      },
+      {
+        "text": "AI-related terms appear only thinly and directionally, including AI in 3 postings and AI agents, large language models (LLMs), LangGraph, evaluation frameworks, and multi-agent coordination in 2 postings each.",
+        "confidence": "Low",
+        "evidence_count": 3
+      }
+    ],
+    "recommendations": {
+      "suggested_title": "Backend Software Engineer",
+      "salary_band": "USD 160,250–236,000 per year (median 203,500; 31 postings)",
+      "top_skills": [
+        "React",
+        "AWS",
+        "Python",
+        "TypeScript",
+        "Go"
+      ]
+    },
+    "hiring_outlook": "Competitive",
+    "outlook_reason": "With 47 postings spread across 34 distinct employers and no skill appearing in more than 6 postings, employers are competing for varied backend profiles rather than one uniform stack.",
+    "market_context": [],
+    "run_notes": {
+      "questions_asked": [
+        "Which software engineering discipline are you hiring for (e.g., frontend, backend, full-stack, mobile)?",
+        "Which city or state in the United States should we search, or is nationwide/remote US acceptable?"
+      ],
+      "answers_given": [
+        "Which software engineering discipline are you hiring for (e.g., frontend, backend, full-stack, mobile)?: Backend",
+        "Which city or state in the United States should we search, or is nationwide/remote US acceptable?: Nationwide, remote is fine"
+      ],
+      "postings_analysed": 47,
+      "assumptions": [
+        "Web research skipped: no search provider key is configured.",
+        "Adzuna was unavailable or unconfigured, so on-site coverage may be missing; the keyless sources (Himalayas, Jobicy) are remote-only.",
+        "Sources used: himalayas (1 kept), jobicy (31 kept), adzuna (0 kept), himalayas (2 kept), jobicy (13 kept), adzuna (0 kept), himalayas (2 kept), jobicy (28 kept), adzuna (0 kept).",
+        "Salary figures are taken only from the 31 postings that disclosed salary; 16 postings had missing salary data, and no excluded_currency or assumed_year_period adjustments were reported in the facts.",
+        "The search was for Backend Software Engineer roles nationwide in the United States, with remote acceptable, so location conclusions are not limited to a single city or state.",
+        "Confidence thresholds used: High for insights backed by 31 or more postings, Medium for insights backed by 3 to 7 postings or where a larger count is offset by missing data, and Low for insights backed by 2 or fewer postings."
+      ],
+      "retries": 0
+    }
+  },
+  "brief_markdown": "# Talent market brief: Software Engineer — United States\n\n## Summary\n\nBackend Software Engineer roles searched nationwide in the United States with remote acceptable produced 47 relevant postings from 34 distinct employers. Salary was disclosed in 31 postings, while 16 postings had missing salary data, so the salary picture is usable but not complete.\n\n## Insights\n\n- **High** · 47 postings — Demand is broad rather than concentrated in a small set of employers, with 47 relevant postings across 34 distinct employers and all 47 dated postings counted as recent.\n- **Medium** · 7 postings — Canonical is the most frequent employer with 7 postings, followed by Temporal Technologies with 3 postings; Customer.io, Supabase, and ClickUp are listed with 2 postings each.\n- **Medium** · 31 postings — Salary information is available for 31 postings at USD 160,250–236,000 per year (median 203,500; 31 postings), but 16 postings are missing salary data, so this band should be shared with that caveat.\n- **Medium** · 6 postings — No single skill dominates: React, AWS, and Python each appear in 6 postings, TypeScript appears in 5 postings, and Go and Ubuntu appear in 4 postings each across the 47-posting sample.\n- **Low** · 3 postings — AI-related terms appear only thinly and directionally, including AI in 3 postings and AI agents, large language models (LLMs), LangGraph, evaluation frameworks, and multi-agent coordination in 2 postings each.\n\n## Recommendations\n\n- **Suggested title:** Backend Software Engineer\n- **Salary band:** USD 160,250–236,000 per year (median 203,500; 31 postings)\n- **Skills to lead with:** React, AWS, Python, TypeScript, Go\n\n## Hiring outlook\n\n**Competitive** — With 47 postings spread across 34 distinct employers and no skill appearing in more than 6 postings, employers are competing for varied backend profiles rather than one uniform stack.\n\n## Run notes\n\n- **Questions asked:** Which software engineering discipline are you hiring for (e.g., frontend, backend, full-stack, mobile)?; Which city or state in the United States should we search, or is nationwide/remote US acceptable?\n- **Answers given:** Which software engineering discipline are you hiring for (e.g., frontend, backend, full-stack, mobile)?: Backend; Which city or state in the United States should we search, or is nationwide/remote US acceptable?: Nationwide, remote is fine\n- **Postings analysed:** 47\n- **Broaden retries:** 0\n- **Assumptions:**\n  - Web research skipped: no search provider key is configured.\n  - Adzuna was unavailable or unconfigured, so on-site coverage may be missing; the keyless sources (Himalayas, Jobicy) are remote-only.\n  - Sources used: himalayas (1 kept), jobicy (31 kept), adzuna (0 kept), himalayas (2 kept), jobicy (13 kept), adzuna (0 kept), himalayas (2 kept), jobicy (28 kept), adzuna (0 kept).\n  - Salary figures are taken only from the 31 postings that disclosed salary; 16 postings had missing salary data, and no excluded_currency or assumed_year_period adjustments were reported in the facts.\n  - The search was for Backend Software Engineer roles nationwide in the United States, with remote acceptable, so location conclusions are not limited to a single city or state.\n  - Confidence thresholds used: High for insights backed by 31 or more postings, Medium for insights backed by 3 to 7 postings or where a larger count is offset by missing data, and Low for insights backed by 2 or fewer postings.\n",
+  "error": null
+}

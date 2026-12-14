@@ -1,0 +1,425 @@
+{
+  "thread_id": "clear-data-analyst-austin",
+  "status": "completed",
+  "role": "Data Analyst",
+  "location": "Austin, Texas",
+  "details": "",
+  "min_postings": 30,
+  "tool_call_cap": 8,
+  "questions": [],
+  "questions_asked": [],
+  "answers": {},
+  "events": [
+    {
+      "seq": 1,
+      "node": "intake",
+      "label": "Request received",
+      "kind": "node",
+      "detail": {}
+    },
+    {
+      "seq": 2,
+      "node": "assess_clarity",
+      "label": "The model is checking whether the request is clear",
+      "kind": "node",
+      "detail": {
+        "needs_clarification": false
+      }
+    },
+    {
+      "seq": 3,
+      "node": "plan",
+      "label": "Search plan ready",
+      "kind": "node",
+      "detail": {
+        "titles": [
+          "Data Analyst",
+          "Business Data Analyst",
+          "Analytics Analyst",
+          "Data Analytics Specialist"
+        ],
+        "location": "Austin, Texas",
+        "date_range_days": 30
+      }
+    },
+    {
+      "seq": 4,
+      "node": "fetch",
+      "label": "Gathered 48 postings",
+      "kind": "node",
+      "detail": {
+        "postings": 48,
+        "sources": [
+          {
+            "source": "himalayas",
+            "kept": 2
+          },
+          {
+            "source": "jobicy",
+            "kept": 26
+          },
+          {
+            "source": "adzuna",
+            "kept": 0
+          },
+          {
+            "source": "himalayas",
+            "kept": 1
+          },
+          {
+            "source": "jobicy",
+            "kept": 27
+          },
+          {
+            "source": "adzuna",
+            "kept": 0
+          },
+          {
+            "source": "himalayas",
+            "kept": 1
+          },
+          {
+            "source": "jobicy",
+            "kept": 16
+          },
+          {
+            "source": "adzuna",
+            "kept": 0
+          },
+          {
+            "source": "himalayas",
+            "kept": 1
+          },
+          {
+            "source": "jobicy",
+            "kept": 5
+          },
+          {
+            "source": "adzuna",
+            "kept": 0
+          }
+        ]
+      }
+    },
+    {
+      "seq": 5,
+      "node": "analyze",
+      "label": "Analysed 48 relevant postings",
+      "kind": "node",
+      "detail": {
+        "relevant_postings": 48,
+        "distinct_employers": 34,
+        "median": 134000.0,
+        "currency": "USD",
+        "skill_batches": 2
+      }
+    },
+    {
+      "seq": 6,
+      "node": "research",
+      "label": "Read 0 external sources",
+      "kind": "node",
+      "detail": {
+        "pages": 0
+      }
+    },
+    {
+      "seq": 7,
+      "node": "brief",
+      "label": "Brief written",
+      "kind": "node",
+      "detail": {
+        "outlook": "Competitive",
+        "insights": 5
+      }
+    },
+    {
+      "seq": 8,
+      "node": "done",
+      "label": "Brief ready",
+      "kind": "done",
+      "detail": {}
+    }
+  ],
+  "postings_found": 48,
+  "retry_count": 0,
+  "analysis": {
+    "market_currency": "USD",
+    "relevant_postings": 48,
+    "distinct_employers": 34,
+    "top_employers": [
+      {
+        "employer": "Agile Defense",
+        "count": 9
+      },
+      {
+        "employer": "TRM Labs",
+        "count": 5
+      },
+      {
+        "employer": "Deepgram",
+        "count": 2
+      },
+      {
+        "employer": "Canonical",
+        "count": 2
+      },
+      {
+        "employer": "Fin",
+        "count": 1
+      }
+    ],
+    "dated_postings": 48,
+    "recent_30d": 48,
+    "salary": {
+      "currency": "USD",
+      "period": "year",
+      "median": 134000.0,
+      "p25": 90000.0,
+      "p75": 155610.85375,
+      "disclosed": 40,
+      "share": 0.833,
+      "missing": 8,
+      "excluded_currency": 0,
+      "assumed_year_period": 0
+    },
+    "skills": [
+      {
+        "skill": "incident response",
+        "count": 8
+      },
+      {
+        "skill": "AI",
+        "count": 7
+      },
+      {
+        "skill": "cybersecurity monitoring",
+        "count": 6
+      },
+      {
+        "skill": "SIEM alerts",
+        "count": 3
+      },
+      {
+        "skill": "enterprise security tools",
+        "count": 3
+      },
+      {
+        "skill": "incident investigation",
+        "count": 3
+      },
+      {
+        "skill": "threat analysis",
+        "count": 3
+      },
+      {
+        "skill": "automation",
+        "count": 3
+      },
+      {
+        "skill": "malware outbreaks",
+        "count": 2
+      },
+      {
+        "skill": "threat hunting operations",
+        "count": 2
+      },
+      {
+        "skill": "detection engineering",
+        "count": 2
+      },
+      {
+        "skill": "advanced threat investigations",
+        "count": 2
+      },
+      {
+        "skill": "Revenue Operations",
+        "count": 2
+      },
+      {
+        "skill": "threat intelligence",
+        "count": 2
+      },
+      {
+        "skill": "data quality",
+        "count": 2
+      },
+      {
+        "skill": "digital asset transactions",
+        "count": 1
+      },
+      {
+        "skill": "Patriot Act",
+        "count": 1
+      },
+      {
+        "skill": "risk assessment",
+        "count": 1
+      },
+      {
+        "skill": "risk management",
+        "count": 1
+      },
+      {
+        "skill": "Bank Secrecy Act",
+        "count": 1
+      }
+    ],
+    "skill_batches": 2
+  },
+  "search_plan": {
+    "titles": [
+      "Data Analyst",
+      "Business Data Analyst",
+      "Analytics Analyst",
+      "Data Analytics Specialist"
+    ],
+    "location": "Austin, Texas",
+    "date_range_days": 30,
+    "target_count": 30,
+    "broaden_level": 0
+  },
+  "source_reports": [
+    {
+      "source": "himalayas",
+      "fetched": 20,
+      "kept": 2,
+      "error": null
+    },
+    {
+      "source": "jobicy",
+      "fetched": 40,
+      "kept": 26,
+      "error": null
+    },
+    {
+      "source": "adzuna",
+      "fetched": 0,
+      "kept": 0,
+      "error": "no ADZUNA_APP_ID / ADZUNA_API_KEY configured"
+    },
+    {
+      "source": "himalayas",
+      "fetched": 20,
+      "kept": 1,
+      "error": null
+    },
+    {
+      "source": "jobicy",
+      "fetched": 40,
+      "kept": 27,
+      "error": null
+    },
+    {
+      "source": "adzuna",
+      "fetched": 0,
+      "kept": 0,
+      "error": "no ADZUNA_APP_ID / ADZUNA_API_KEY configured"
+    },
+    {
+      "source": "himalayas",
+      "fetched": 20,
+      "kept": 1,
+      "error": null
+    },
+    {
+      "source": "jobicy",
+      "fetched": 29,
+      "kept": 16,
+      "error": null
+    },
+    {
+      "source": "adzuna",
+      "fetched": 0,
+      "kept": 0,
+      "error": "no ADZUNA_APP_ID / ADZUNA_API_KEY configured"
+    },
+    {
+      "source": "himalayas",
+      "fetched": 20,
+      "kept": 1,
+      "error": null
+    },
+    {
+      "source": "jobicy",
+      "fetched": 12,
+      "kept": 5,
+      "error": null
+    },
+    {
+      "source": "adzuna",
+      "fetched": 0,
+      "kept": 0,
+      "error": "no ADZUNA_APP_ID / ADZUNA_API_KEY configured"
+    }
+  ],
+  "research_sources": [],
+  "assumptions": [
+    "Web research skipped: no search provider key is configured."
+  ],
+  "tool_errors": [
+    "adzuna: no ADZUNA_APP_ID / ADZUNA_API_KEY configured",
+    "no web search provider configured (set TINYFISH_API_KEY, EXA_API_KEY or PARALLEL_API_KEY)"
+  ],
+  "brief": {
+    "summary": "The Austin, Texas market for Data Analyst roles shows 48 relevant postings from 34 distinct employers, with salary disclosed in 40 postings. Demand is broad across employers but the most frequently listed skills point toward security and incident-related work alongside general analytical capability.",
+    "insights": [
+      {
+        "text": "Salary is well evidenced: USD 90,000–155,611 per year (median 134,000; 40 postings), with salary missing in 8 postings and no postings excluded for currency.",
+        "confidence": "High",
+        "evidence_count": 40
+      },
+      {
+        "text": "Employer demand is spread across 34 distinct employers, while Agile Defense accounts for 9 postings and TRM Labs accounts for 5 postings, giving the market breadth without relying on a single employer.",
+        "confidence": "High",
+        "evidence_count": 48
+      },
+      {
+        "text": "Incident-related and security work is prominent in the skill data: incident response appears in 8 postings, AI in 7 postings, and cybersecurity monitoring in 6 postings.",
+        "confidence": "High",
+        "evidence_count": 8
+      },
+      {
+        "text": "A supporting security cluster appears at a lower frequency, with SIEM alerts, enterprise security tools, incident investigation, threat analysis, and automation each appearing in 3 postings.",
+        "confidence": "Medium",
+        "evidence_count": 3
+      },
+      {
+        "text": "Many listed skills sit in a thin long tail at 2 postings or fewer, including data quality at 2 postings, so specialised requirements beyond the leading skills should be treated as directional only.",
+        "confidence": "Low",
+        "evidence_count": 2
+      }
+    ],
+    "recommendations": {
+      "suggested_title": "Data Analyst",
+      "salary_band": "USD 90,000–155,611 per year (median 134,000; 40 postings)",
+      "top_skills": [
+        "incident response",
+        "AI",
+        "cybersecurity monitoring",
+        "SIEM alerts",
+        "enterprise security tools"
+      ]
+    },
+    "hiring_outlook": "Competitive",
+    "outlook_reason": "Demand spans 34 distinct employers across 48 postings, but leading security-related skills appear in 8 or fewer postings, suggesting specialised competition.",
+    "market_context": [],
+    "run_notes": {
+      "questions_asked": [],
+      "answers_given": [],
+      "postings_analysed": 48,
+      "assumptions": [
+        "Web research skipped: no search provider key is configured.",
+        "Adzuna was unavailable or unconfigured, so on-site coverage may be missing; the keyless sources (Himalayas, Jobicy) are remote-only.",
+        "Sources used: himalayas (2 kept), jobicy (26 kept), adzuna (0 kept), himalayas (1 kept), jobicy (27 kept), adzuna (0 kept), himalayas (1 kept), jobicy (16 kept), adzuna (0 kept), himalayas (1 kept), jobicy (5 kept), adzuna (0 kept).",
+        "Salary basis is USD per year, with 40 postings disclosing salary, 8 missing salary, 0 excluded for currency, and 0 assumed-year-period cases.",
+        "No external research sources were supplied, so market_context is left empty and no external context is cited.",
+        "Confidence thresholds used: High for evidence_count of 8 or more, Medium for evidence_count of 3 to 7, and Low for evidence_count of 1 to 2.",
+        "Skill evidence is based on the supplied skill counts, which show a concentrated leading group and a thin long tail."
+      ],
+      "retries": 0
+    }
+  },
+  "brief_markdown": "# Talent market brief: Data Analyst — Austin, Texas\n\n## Summary\n\nThe Austin, Texas market for Data Analyst roles shows 48 relevant postings from 34 distinct employers, with salary disclosed in 40 postings. Demand is broad across employers but the most frequently listed skills point toward security and incident-related work alongside general analytical capability.\n\n## Insights\n\n- **High** · 40 postings — Salary is well evidenced: USD 90,000–155,611 per year (median 134,000; 40 postings), with salary missing in 8 postings and no postings excluded for currency.\n- **High** · 48 postings — Employer demand is spread across 34 distinct employers, while Agile Defense accounts for 9 postings and TRM Labs accounts for 5 postings, giving the market breadth without relying on a single employer.\n- **High** · 8 postings — Incident-related and security work is prominent in the skill data: incident response appears in 8 postings, AI in 7 postings, and cybersecurity monitoring in 6 postings.\n- **Medium** · 3 postings — A supporting security cluster appears at a lower frequency, with SIEM alerts, enterprise security tools, incident investigation, threat analysis, and automation each appearing in 3 postings.\n- **Low** · 2 postings — Many listed skills sit in a thin long tail at 2 postings or fewer, including data quality at 2 postings, so specialised requirements beyond the leading skills should be treated as directional only.\n\n## Recommendations\n\n- **Suggested title:** Data Analyst\n- **Salary band:** USD 90,000–155,611 per year (median 134,000; 40 postings)\n- **Skills to lead with:** incident response, AI, cybersecurity monitoring, SIEM alerts, enterprise security tools\n\n## Hiring outlook\n\n**Competitive** — Demand spans 34 distinct employers across 48 postings, but leading security-related skills appear in 8 or fewer postings, suggesting specialised competition.\n\n## Run notes\n\n- **Questions asked:** none\n- **Postings analysed:** 48\n- **Broaden retries:** 0\n- **Assumptions:**\n  - Web research skipped: no search provider key is configured.\n  - Adzuna was unavailable or unconfigured, so on-site coverage may be missing; the keyless sources (Himalayas, Jobicy) are remote-only.\n  - Sources used: himalayas (2 kept), jobicy (26 kept), adzuna (0 kept), himalayas (1 kept), jobicy (27 kept), adzuna (0 kept), himalayas (1 kept), jobicy (16 kept), adzuna (0 kept), himalayas (1 kept), jobicy (5 kept), adzuna (0 kept).\n  - Salary basis is USD per year, with 40 postings disclosing salary, 8 missing salary, 0 excluded for currency, and 0 assumed-year-period cases.\n  - No external research sources were supplied, so market_context is left empty and no external context is cited.\n  - Confidence thresholds used: High for evidence_count of 8 or more, Medium for evidence_count of 3 to 7, and Low for evidence_count of 1 to 2.\n  - Skill evidence is based on the supplied skill counts, which show a concentrated leading group and a thin long tail.\n",
+  "error": null
+}

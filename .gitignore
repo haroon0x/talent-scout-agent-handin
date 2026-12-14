@@ -1,0 +1,15 @@
+.env
+__pycache__/
+.venv/
+.pytest_cache/
+dist/
+*.pyc
+# Frontend toolchain and build intermediates; the built UI lives in src/
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+# Local run state and generated briefs
+.talent-scout/
+runs/
+# Local PDFs are not part of the repo
+docs/*.pdf

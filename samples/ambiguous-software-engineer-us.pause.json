@@ -1,0 +1,59 @@
+{
+  "thread_id": "ambiguous-software-engineer-us",
+  "status": "awaiting_answers",
+  "role": "Software Engineer",
+  "location": "United States",
+  "details": "",
+  "min_postings": 30,
+  "tool_call_cap": 8,
+  "questions": [
+    "Which software engineering discipline are you hiring for (e.g., frontend, backend, full-stack, mobile)?",
+    "Which city or state in the United States should we search, or is nationwide/remote US acceptable?"
+  ],
+  "questions_asked": [
+    "Which software engineering discipline are you hiring for (e.g., frontend, backend, full-stack, mobile)?",
+    "Which city or state in the United States should we search, or is nationwide/remote US acceptable?"
+  ],
+  "answers": {},
+  "events": [
+    {
+      "seq": 1,
+      "node": "intake",
+      "label": "Request received",
+      "kind": "node",
+      "detail": {}
+    },
+    {
+      "seq": 2,
+      "node": "assess_clarity",
+      "label": "The model asked for clarification",
+      "kind": "node",
+      "detail": {
+        "needs_clarification": true
+      }
+    },
+    {
+      "seq": 3,
+      "node": "clarify",
+      "label": "Waiting for your answers",
+      "kind": "interrupt",
+      "detail": {
+        "questions": [
+          "Which software engineering discipline are you hiring for (e.g., frontend, backend, full-stack, mobile)?",
+          "Which city or state in the United States should we search, or is nationwide/remote US acceptable?"
+        ]
+      }
+    }
+  ],
+  "postings_found": 0,
+  "retry_count": 0,
+  "analysis": {},
+  "search_plan": {},
+  "source_reports": [],
+  "research_sources": [],
+  "assumptions": [],
+  "tool_errors": [],
+  "brief": null,
+  "brief_markdown": null,
+  "error": null
+}
